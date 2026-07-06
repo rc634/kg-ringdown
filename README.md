@@ -39,12 +39,23 @@ The areal radius r at each grid point is recovered from r* by Newton's method.
 
 ## Building
 
+Two build scripts are provided in `code/`:
+
+**`bob-the-builder.sh`** — portable, uses whatever `CXX` is set in the environment (defaults to `g++`). Tries to enable OpenMP and falls back silently if the compiler doesn't support it. Use this on Linux or if you have a working `g++` on macOS.
+
 ```bash
 cd code
-bash bob-the-builder.sh   # auto-detects OpenMP
+bash bob-the-builder.sh
 ```
 
-Requires a C++17 compiler. The binary `code/kg_ringdown` is produced.
+**`greg-the-builder-gcc.sh`** — macOS-specific, targets the Homebrew GCC 15 binary (`/usr/local/opt/gcc/bin/g++-15`) which has full OpenMP support. Use this on macOS where the system `clang` does not support `-fopenmp`.
+
+```bash
+cd code
+bash greg-the-builder-gcc.sh
+```
+
+Both produce the binary `code/kg_ringdown`. Requires C++17.
 
 ## Running
 
